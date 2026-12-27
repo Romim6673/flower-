@@ -104,6 +104,7 @@ function prepare(){
   stage.width=SW;stage.height=SH;
   resize();ready=true;
   const ld=document.getElementById('loading');if(ld)ld.remove();
+  if(window.__startPill)window.__startPill();
 }
 function resize(){
   if(!SW)return;
@@ -257,7 +258,16 @@ addEventListener('keydown',e=>{
 });
 let hintHidden=false;
 function hideHint(){if(!hintHidden){hintHidden=true;const h=document.getElementById('hint');if(h)h.style.opacity='0';}}
-setTimeout(hideHint,4500);
+/* pill sequence starts when the flower is ready:
+   "Flower For My Lovely Kitty" 1s, then "Loyal, But Not Royal" 1s */
+let pillStarted=false;
+window.__startPill=()=>startPillSequence();
+function startPillSequence(){
+  if(pillStarted)return;pillStarted=true;
+  setTimeout(()=>{const h=document.getElementById('hint');
+    if(h&&!hintHidden)h.textContent='Loyal, But Not Royal';},1000);
+  setTimeout(hideHint,2000);
+}
 window.__render=(time)=>{if(ready){t=time;draw();}};
 window.__ready=()=>ready;
 window.__size=()=>[SW,SH];
