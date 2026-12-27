@@ -212,7 +212,7 @@ function applyTransform(){
   panX=Math.max(-maxPanX,Math.min(maxPanX,panX));
   panY=Math.max(-maxPanY,Math.min(maxPanY,panY));
   if(zoom<=1){zoom=1;panX=0;panY=0;}
-  wrap.style.transform=`translate(${panX}px,${panY}px) scale(${zoom})`;
+  wrap.style.transform=`translate(${panX}px,${panY}px) scale(${zoom})`;stage.style.touchAction=zoom>1?'none':'pan-y';
 }
 stage.addEventListener('pointerdown',e=>{
   stage.setPointerCapture(e.pointerId);
@@ -259,14 +259,14 @@ addEventListener('keydown',e=>{
 let hintHidden=false;
 function hideHint(){if(!hintHidden){hintHidden=true;const h=document.getElementById('hint');if(h)h.style.opacity='0';}}
 /* pill sequence starts when the flower is ready:
-   "Flower For My Lovely Kitty" 1s, then "Loyal, But Not Royal" 1s */
+   "Flower For My Lovely Kitty" 3s, then "Loyal, But Not Royal" 3s */
 let pillStarted=false;
 window.__startPill=()=>startPillSequence();
 function startPillSequence(){
   if(pillStarted)return;pillStarted=true;
   setTimeout(()=>{const h=document.getElementById('hint');
-    if(h&&!hintHidden)h.textContent='Loyal, But Not Royal';},1000);
-  setTimeout(hideHint,2000);
+    if(h&&!hintHidden)h.textContent='Loyal, But Not Royal';},3000);
+  setTimeout(hideHint,6000);
 }
 window.__render=(time)=>{if(ready){t=time;draw();}};
 window.__ready=()=>ready;
