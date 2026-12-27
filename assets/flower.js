@@ -203,9 +203,9 @@ function frame(now){
 }
 img.onload=()=>{prepare();requestAnimationFrame(frame);};
 img.src=window.FLOWER_IMG;
-/* pinch / double-tap zoom, swipe to change flower */
+/* pinch / double-tap zoom only — clean single-flower page */
 let zoom=1,panX=0,panY=0;
-const pointers=new Map();let pinchD=0,lastTap=0,swipeStart=null;
+const pointers=new Map();let pinchD=0,lastTap=0;
 function applyTransform(){
   const maxPanX=innerWidth*(zoom-1)/2+60,maxPanY=innerHeight*(zoom-1)/2+60;
   panX=Math.max(-maxPanX,Math.min(maxPanX,panX));
@@ -216,16 +216,15 @@ function applyTransform(){
 stage.addEventListener('pointerdown',e=>{
   stage.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pointers.size===1)swipeStart={x:e.clientX,y:e.clientY,time:performance.now()};
   if(pointers.size===2){
     const p=[...pointers.values()];
-    pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);swipeStart=null;
+    pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
   }
   const now=performance.now();
   if(pointers.size===1&&now-lastTap<320){
     if(zoom>1){zoom=1;panX=0;panY=0;}
     else{zoom=2.6;panX=(innerWidth/2-e.clientX)*1.2;panY=(innerHeight/2-e.clientY)*1.2;}
-    applyTransform();hideHint();swipeStart=null;
+    applyTransform();hideHint();
   }
   lastTap=now;
 });
@@ -242,18 +241,7 @@ stage.addEventListener('pointermove',e=>{
     panX+=e.clientX-prev.x;panY+=e.clientY-prev.y;applyTransform();
   }
 });
-const endPointer=e=>{
-  if(swipeStart&&zoom<=1&&pointers.size===1){
-    const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;
-    if(Math.abs(dx)>70&&Math.abs(dy)<60&&performance.now()-swipeStart.time<600){
-      const order=THEME.order,idx=order.indexOf(THEME.key);
-      const next=order[(idx+(dx<0?1:order.length-1))%order.length];
-      location.href='../'+next+'/';
-    }
-  }
-  swipeStart=null;
-  pointers.delete(e.pointerId);pinchD=0;
-};
+const endPointer=e=>{pointers.delete(e.pointerId);pinchD=0;};
 stage.addEventListener('pointerup',endPointer);
 stage.addEventListener('pointercancel',endPointer);
 addEventListener('wheel',e=>{
@@ -261,9 +249,6 @@ addEventListener('wheel',e=>{
   applyTransform();hideHint();
 },{passive:true});
 addEventListener('keydown',e=>{
-  const order=THEME.order,idx=order.indexOf(THEME.key);
-  if(e.key==='ArrowRight')location.href='../'+order[(idx+1)%order.length]+'/';
-  if(e.key==='ArrowLeft')location.href='../'+order[(idx+order.length-1)%order.length]+'/';
   if((e.key==='s'||e.key==='S')&&ready){
     const a=document.createElement('a');
     a.download=THEME.key+'_flower_4k.png';
