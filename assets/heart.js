@@ -79,6 +79,21 @@
   function load(src,cb){const sc=document.createElement('script');sc.src=src;sc.onload=cb;document.body.appendChild(sc);}
   scene.addEventListener('click',()=>{
     if(bloomed)return;bloomed=true;
+    /* music: starts on the heartbeat tap, loops forever, no on/off icon.
+       The file ncs_copyfree.mp3 sits in the site root (uploaded by Shihab). */
+    try{
+      const prefix0=window.FLOWER_PREFIX||'';
+      const audio=new Audio(prefix0+'ncs_copyfree.mp3');
+      audio.loop=true;audio.preload='auto';audio.volume=0;window.__music=audio;
+      const playPromise=audio.play();
+      if(playPromise)playPromise.catch(()=>{});
+      const fadeStart=performance.now();
+      (function fade(){
+        const k=Math.min(1,(performance.now()-fadeStart)/2000);
+        audio.volume=0.85*k;
+        if(k<1)requestAnimationFrame(fade);
+      })();
+    }catch(e){}
     petalBurst();
     document.body.classList.add('bloomed');
     setTimeout(()=>{scene.style.display='none';},1300);
