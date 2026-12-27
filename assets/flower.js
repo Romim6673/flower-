@@ -257,7 +257,7 @@ addEventListener('keydown',e=>{
 });
 let hintHidden=false;
 function hideHint(){if(!hintHidden){hintHidden=true;const h=document.getElementById('hint');if(h)h.style.opacity='0';}}
-setTimeout(hideHint,6000);
+setTimeout(hideHint,4500);
 window.__render=(time)=>{if(ready){t=time;draw();}};
 window.__ready=()=>ready;
 window.__size=()=>[SW,SH];

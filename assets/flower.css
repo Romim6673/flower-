@@ -16,8 +16,8 @@ canvas{display:block;background:#000;will-change:transform}
 #dots a{width:18px;height:18px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.35);
   transition:transform .25s}
 #dots a.on{border-color:#fff;transform:scale(1.35);box-shadow:0 0 14px currentColor}
-#hint{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;
-  font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--hint);padding:7px 14px;transition:opacity 1.2s;
+#hint{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;
+  font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--hint);padding:9px 18px;transition:opacity 1.2s;
   pointer-events:none;white-space:nowrap}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;
   color:var(--hint);font-size:12px;letter-spacing:.3em;text-indent:.3em;animation:pulse 1.6s ease-in-out infinite}
