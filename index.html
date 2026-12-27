@@ -27,9 +27,10 @@ try{
 }catch(e){idx=0;}
 const key=SERIAL[idx];
 window.FLOWER_THEME=THEMES[key];
+window.FLOWER_PREFIX='';
 document.title=THEMES[key].name+' Flower 4K';
-function load(src,cb){const sc=document.createElement('script');sc.src=src;sc.onload=cb;document.body.appendChild(sc);}
-load('assets/data-'+key+'.js',()=>load('assets/flower.js',()=>{}));
 </script>
+<script src="assets/data-heart.js"></script>
+<script src="assets/heart.js"></script>
 </body>
 </html>
