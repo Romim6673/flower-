@@ -2,7 +2,7 @@
 
 Five living flowers in 4K, one domain:
 
-- `/` — golden flower (clean, full-screen)
+- `/` — serial flower on every refresh: golden, pink, violet, white, blue, loop (clean, full-screen)
 - `/white/` `/pink/` `/blue/` `/violet/` `/golden/` — each flower full-screen
 
 Same-to-same animation as Sarcasticzain/White-Flower
